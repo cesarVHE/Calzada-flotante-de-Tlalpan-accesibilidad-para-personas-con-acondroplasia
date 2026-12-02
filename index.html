@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geovisualizador Territorial | CentroGeo - SECIHTI</title>
+
+    <!-- Tipografía Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <!-- Leaflet-Geoman CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.16.0/dist/leaflet-geoman.css" />
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- Encabezado Institucional Flotante -->
+    <header class="app-header">
+        <div class="header-logos">
+            <img src="./logos/secihti.png" alt="Secretaría de Ciencia, Humanidades, Tecnología e Innovación" class="logo-secihti" onerror="this.style.display='none'">
+            <div class="header-divider"></div>
+            <img src="./logos/centrogeo.png" alt="CentroGeo" class="logo-centrogeo" onerror="this.style.display='none'">
+        </div>
+        <div class="header-title-group">
+            <h1>Geovisualizador Territorial</h1>
+            <p>Maestría en Planeación Espacial | CentroGeo - SECIHTI</p>
+        </div>
+        <div class="status-badge">
+            <span class="status-dot"></span> Sistema Activo
+        </div>
+    </header>
+
+    <!-- Contenedor del Mapa -->
+    <div id="map"></div>
+
+    <!-- Panel Inferior Derecho: Control de Mapa y Capas -->
+    <aside class="control-panel">
+        <div class="panel-section">
+            <div class="panel-title">
+                <i class="fa-solid fa-sliders"></i> Control de Mapa
+            </div>
+            <label for="basemap-select" class="input-label">Mapa Base:</label>
+            <select id="basemap-select" class="custom-select">
+                <option value="light" selected>OpenStreetMap Standard</option>
+                <option value="satellite">Esri Satélite</option>
+            </select>
+        </div>
+
+        <div class="panel-section">
+            <div class="panel-title">
+                <i class="fa-solid fa-layer-group"></i> Control de Capas
+            </div>
+
+            <div class="layer-tree">
+                <div class="layer-group">
+                    <div class="group-header">
+                        <i class="fa-solid fa-caret-down"></i> Sistema de Transporte (Metro)
+                    </div>
+                    <label class="layer-item">
+                        <input type="checkbox" id="chk-lineas-metro" data-url="./capas/lineas_metro.geojson">
+                        <i class="fa-solid fa-train-subway icon-metro"></i>
+                        <span>Líneas del Metro</span>
+                    </label>
+                    <label class="layer-item">
+                        <input type="checkbox" id="chk-estaciones-metro" data-url="./capas/estaciones_metro.geojson">
+                        <i class="fa-solid fa-location-dot icon-station"></i>
+                        <span>Estaciones (Pictogramas)</span>
+                    </label>
+                </div>
+
+                <div class="layer-group">
+                    <div class="group-header">
+                        <i class="fa-solid fa-caret-down"></i> Infraestructura y Trabajo de Campo
+                    </div>
+                    <label class="layer-item">
+                        <input type="checkbox" id="chk-segundo-piso" data-url="./capas/segundo_piso.geojson">
+                        <i class="fa-solid fa-road icon-highway"></i>
+                        <span>Segundo Piso (Tlalpan)</span>
+                    </label>
+                    <label class="layer-item">
+                        <input type="checkbox" id="chk-foto-trabajo" data-url="./capas/foto_trabajo.geojson">
+                        <i class="fa-solid fa-camera icon-photo"></i>
+                        <span>Registro Fotográfico</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <button id="btn-global-clear" class="btn-clear-all">
+            <i class="fa-solid fa-trash-can"></i> Limpiar Todo el Mapa
+        </button>
+    </aside>
+
+    <!-- Scripts Leaflet y Plugins -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.16.0/dist/leaflet-geoman.min.js"></script>
+
+    <!-- Lógica Principal -->
+    <script src="./index.js"></script>
+</body>
+</html>

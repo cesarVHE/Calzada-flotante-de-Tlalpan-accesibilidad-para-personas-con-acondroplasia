@@ -1,0 +1,255 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow: hidden;
+    background-color: #f8fafc;
+}
+
+#map {
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    background-color: #ffffff;
+}
+
+/* Encabezado Institucional Superior Izquierdo */
+.app-header {
+    position: absolute;
+    top: 15px;
+    left: 60px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #d1d5db;
+    border-left: 5px solid #691C32;
+    border-radius: 14px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.header-logos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-secihti {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo-centrogeo {
+    height: 36px;
+    width: auto;
+    object-fit: contain;
+}
+
+.header-divider {
+    width: 1px;
+    height: 28px;
+    background-color: #cbd5e1;
+}
+
+.header-title-group h1 {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #691C32;
+    line-height: 1.2;
+}
+
+.header-title-group p {
+    font-size: 0.74rem;
+    color: #4b5563;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-left: 6px;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #10b981;
+}
+
+/* Panel Inferior Derecho: Control de Mapa */
+.control-panel {
+    position: absolute;
+    bottom: 20px;
+    right: 15px;
+    z-index: 1000;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #d1d5db;
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    color: #1f2937;
+}
+
+.panel-section {
+    margin-bottom: 12px;
+}
+
+.panel-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #691C32;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.input-label {
+    display: block;
+    font-size: 0.74rem;
+    color: #4b5563;
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.custom-select {
+    width: 100%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    color: #111827;
+    outline: none;
+    cursor: pointer;
+}
+
+.custom-select:focus {
+    border-color: #691C32;
+}
+
+.layer-group {
+    margin-bottom: 10px;
+}
+
+.group-header {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.layer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    font-size: 0.76rem;
+    color: #1f2937;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.layer-item:hover {
+    background-color: #f3f4f6;
+}
+
+.layer-item input[type="checkbox"] {
+    accent-color: #691C32;
+    cursor: pointer;
+}
+
+.icon-metro { color: #e87722; }
+.icon-station { color: #005eb8; }
+.icon-highway { color: #e11d48; }
+.icon-photo { color: #15803d; }
+
+.btn-clear-all {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: background-color 0.15s ease;
+}
+
+.btn-clear-all:hover {
+    background-color: #b91c1c;
+}
+
+/* Botones personalizados en barra izquierda de Leaflet */
+.custom-map-btn {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 30px !important;
+    height: 30px !important;
+    background-color: #ffffff;
+    color: #374151 !important;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.custom-map-btn:hover {
+    background-color: #f3f4f6 !important;
+    color: #691C32 !important;
+}
+
+.custom-map-btn-success:hover {
+    color: #15803d !important;
+}
+
+.custom-map-btn-danger:hover {
+    color: #dc2626 !important;
+}
+
+/* Limpiar estilos por defecto de divIcon en marcadores */
+.custom-accessibility-marker {
+    background: transparent !important;
+    border: none !important;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18) !important;
+}
